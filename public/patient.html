@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Appointments — CareSlot Clinic</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-mark">+</span>
+        <span>CareSlot Clinic</span>
+      </a>
+      <nav id="navbar-links" class="nav-links"></nav>
+    </div>
+  </header>
+
+  <main class="container main-section">
+    <div class="toolbar">
+      <div>
+        <h1>My Appointments</h1>
+        <p class="muted">Track your upcoming visits, consultation notes, and past bookings.</p>
+      </div>
+      <a href="/index.html" class="btn btn-primary">+ Book New Appointment</a>
+    </div>
+
+    <div id="payment-verify-banner" class="alert hidden"></div>
+
+    <div id="patient-stats" class="stats-grid"></div>
+
+    <div id="patient-filter-pills" class="filter-pills">
+      <button type="button" class="pill-btn active" data-status="all">All</button>
+      <button type="button" class="pill-btn" data-status="pending">Pending</button>
+      <button type="button" class="pill-btn" data-status="confirmed">Confirmed</button>
+      <button type="button" class="pill-btn" data-status="completed">Completed</button>
+      <button type="button" class="pill-btn" data-status="cancelled">Cancelled</button>
+    </div>
+
+    <div id="patient-appointments-list" class="appointment-cards"></div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/patient.js"></script>
+</body>
+</html>

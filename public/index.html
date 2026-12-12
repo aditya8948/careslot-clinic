@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareSlot Clinic — Book Doctor Appointments</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-mark">+</span>
+        <span>CareSlot Clinic</span>
+      </a>
+      <nav id="navbar-links" class="nav-links"></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div>
+        <h1>Book trusted doctors with live slot availability</h1>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-section">
+    <div class="toolbar">
+      <h2>Available Specialists</h2>
+      <div style="min-width: 260px; flex: 0 1 320px;">
+        <input
+          type="search"
+          id="doctor-search"
+          class="search-input"
+          placeholder="Search doctor name, specialty, qualification..."
+        />
+      </div>
+    </div>
+
+    <div id="specialty-filters" class="filter-pills"></div>
+    <div id="doctors-grid" class="grid-doctors"></div>
+  </main>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-doctor-name">Book Appointment</h3>
+          <p id="modal-doctor-meta" class="muted"></p>
+        </div>
+        <button type="button" id="close-modal-btn" class="close-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div id="modal-role-notice" class="alert alert-warning hidden"></div>
+
+      <form id="booking-form">
+        <div class="form-group">
+          <label for="appointment-date">Select Date</label>
+          <input type="date" id="appointment-date" class="input" required />
+        </div>
+
+        <div class="form-group">
+          <label>Select Time Slot <span id="slot-day-label" class="muted"></span></label>
+          <div id="slots-container" class="slots-grid"></div>
+          <p id="slots-message" class="muted" style="margin-top: 8px;"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="visit-reason">Reason for Visit</label>
+          <textarea
+            id="visit-reason"
+            class="textarea"
+            rows="3"
+            maxlength="300"
+            placeholder="Briefly describe your symptoms or checkup goal..."
+            required
+          ></textarea>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
+          <button type="button" id="cancel-modal-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="confirm-booking-btn" class="btn btn-primary" disabled>
+            Confirm Booking
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/index.js"></script>
+</body>
+</html>

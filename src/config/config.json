@@ -1,0 +1,59 @@
+{
+  "development": {
+    "username": "root",
+    "password": null,
+    "database": "clinic_appointments",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "dialect": "mysql",
+    "logging": false,
+    "define": {
+      "underscored": true,
+      "timestamps": true,
+      "createdAt": "created_at",
+      "updatedAt": "updated_at"
+    },
+    "dialectOptions": {
+      "dateStrings": true,
+      "allowPublicKeyRetrieval": true
+    }
+  },
+  "test": {
+    "username": "root",
+    "password": null,
+    "database": "clinic_appointments_test",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "dialect": "mysql",
+    "logging": false,
+    "define": {
+      "underscored": true,
+      "timestamps": true,
+      "createdAt": "created_at",
+      "updatedAt": "updated_at"
+    },
+    "dialectOptions": {
+      "dateStrings": true,
+      "allowPublicKeyRetrieval": true
+    }
+  },
+  "production": {
+    "use_env_variable": "DATABASE_URL",
+    "username": "root",
+    "password": null,
+    "database": "clinic_appointments",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "dialect": "mysql",
+    "logging": false,
+    "define": {
+      "underscored": true,
+      "timestamps": true,
+      "createdAt": "created_at",
+      "updatedAt": "updated_at"
+    },
+    "dialectOptions": {
+      "dateStrings": true
+    }
+  }
+}

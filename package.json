@@ -1,0 +1,31 @@
+{
+  "name": "clinic-appointment-capstone",
+  "version": "1.0.0",
+  "description": "Doctor and Clinic Appointment Booking App using HTML/CSS/JS, Node.js, Express, and MySQL (Sequelize ORM) with a layered MVC + Service architecture.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node src/seed.js"
+  },
+  "keywords": [
+    "capstone",
+    "appointment-booking",
+    "express",
+    "sequelize",
+    "mysql2",
+    "sharpener"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.12.0",
+    "nodemailer": "^10.6.6",
+    "sequelize": "^6.37.5",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

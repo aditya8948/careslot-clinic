@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clinic Admin Dashboard — CareSlot Clinic</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="/index.html">
+        <span class="brand-mark">+</span>
+        <span>CareSlot Clinic</span>
+      </a>
+      <nav id="navbar-links" class="nav-links"></nav>
+    </div>
+  </header>
+
+  <main class="container main-section">
+    <div class="toolbar">
+      <div>
+        <h1>Clinic Admin Dashboard</h1>
+        <p class="muted">Review bookings, update consultation status, and manage doctors.</p>
+      </div>
+      <button type="button" id="open-add-doctor-btn" class="btn btn-primary">+ Add Doctor</button>
+    </div>
+
+    <div id="admin-stats" class="stats-grid"></div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-panel="appointments">Appointments Queue</button>
+      <button type="button" class="tab-btn" data-panel="doctors">Manage Doctors</button>
+    </div>
+
+    <!-- Appointments Panel -->
+    <section id="panel-appointments">
+      <div class="card" style="margin-bottom: 16px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px;">
+          <div>
+            <label class="muted" for="filter-status">Status</label>
+            <select id="filter-status" class="select">
+              <option value="all">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" for="filter-doctor">Doctor</label>
+            <select id="filter-doctor" class="select">
+              <option value="">All Doctors</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" for="filter-date">Date</label>
+            <input type="date" id="filter-date" class="input" />
+          </div>
+          <div>
+            <label class="muted" for="filter-search">Search</label>
+            <input type="search" id="filter-search" class="input" placeholder="Patient, doctor, reason..." />
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date &amp; Slot</th>
+              <th>Reason &amp; Notes</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-appointments-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Doctors Panel -->
+    <section id="panel-doctors" class="hidden">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Doctor</th>
+              <th>Specialty</th>
+              <th>Schedule</th>
+              <th>Fee</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="admin-doctors-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Status / Notes Modal -->
+  <div id="status-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="status-modal-title">Update Appointment</h3>
+        <button type="button" id="close-status-modal" class="close-btn">&times;</button>
+      </div>
+      <form id="status-form">
+        <div class="form-group">
+          <label for="status-select">New Status</label>
+          <select id="status-select" class="select">
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="doctor-notes-input">Doctor / Clinic Notes (Visible to patient)</label>
+          <textarea
+            id="doctor-notes-input"
+            class="textarea"
+            rows="3"
+            placeholder="e.g., Bring fasting blood report, or prescription instructions..."
+          ></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" id="cancel-status-modal" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Update</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Doctor Modal -->
+  <div id="doctor-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="doctor-modal-title">Add Doctor</h3>
+        <button type="button" id="close-doctor-modal" class="close-btn">&times;</button>
+      </div>
+      <form id="doctor-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="doc-name">Doctor Name</label>
+            <input type="text" id="doc-name" class="input" required />
+          </div>
+          <div class="form-group">
+            <label for="doc-specialty">Specialty</label>
+            <input type="text" id="doc-specialty" class="input" placeholder="e.g. Cardiology" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="doc-qualification">Qualification</label>
+            <input type="text" id="doc-qualification" class="input" placeholder="e.g. MBBS, MD" required />
+          </div>
+          <div class="form-group">
+            <label for="doc-experience">Experience (Years)</label>
+            <input type="number" id="doc-experience" class="input" min="0" value="5" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="doc-fee">Consultation Fee (INR)</label>
+            <input type="number" id="doc-fee" class="input" min="0" value="600" required />
+          </div>
+          <div class="form-group">
+            <label for="doc-duration">Slot Duration (Mins)</label>
+            <select id="doc-duration" class="select">
+              <option value="15">15 mins</option>
+              <option value="20">20 mins</option>
+              <option value="30" selected>30 mins</option>
+              <option value="45">45 mins</option>
+              <option value="60">60 mins</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="doc-start">Start Time</label>
+            <input type="time" id="doc-start" class="input" value="09:00" required />
+          </div>
+          <div class="form-group">
+            <label for="doc-end">End Time</label>
+            <input type="time" id="doc-end" class="input" value="17:00" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Available Days</label>
+          <div class="checkbox-row" id="doc-days-group">
+            <label class="checkbox-chip"><input type="checkbox" value="Mon" checked /> Mon</label>
+            <label class="checkbox-chip"><input type="checkbox" value="Tue" checked /> Tue</label>
+            <label class="checkbox-chip"><input type="checkbox" value="Wed" checked /> Wed</label>
+            <label class="checkbox-chip"><input type="checkbox" value="Thu" checked /> Thu</label>
+            <label class="checkbox-chip"><input type="checkbox" value="Fri" checked /> Fri</label>
+            <label class="checkbox-chip"><input type="checkbox" value="Sat" /> Sat</label>
+            <label class="checkbox-chip"><input type="checkbox" value="Sun" /> Sun</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="doc-bio">Bio</label>
+          <textarea id="doc-bio" class="textarea" rows="2" placeholder="Short doctor bio..."></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" id="cancel-doctor-modal" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Doctor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
