@@ -53,7 +53,8 @@
       "updatedAt": "updated_at"
     },
     "dialectOptions": {
-      "dateStrings": true
+      "dateStrings": true,
+       "allowPublicKeyRetrieval": true
     }
   }
 }
