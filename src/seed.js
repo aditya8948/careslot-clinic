@@ -6,14 +6,7 @@ async function seedDatabase() {
   await sequelize.sync();
 
   await sequelize.transaction(async (transaction) => {
-    const demoUsers = [
-      {
-        name: 'Dr. Clinic Admin',
-        email: 'admin@clinic.com',
-        password: 'Admin@123',
-        phone: '9876500001',
-        role: 'admin',
-      },
+    const usersToSeed = [
       {
         name: 'Aarav Sharma',
         email: 'patient@clinic.com',
@@ -23,7 +16,17 @@ async function seedDatabase() {
       },
     ];
 
-    for (const user of demoUsers) {
+    if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
+      usersToSeed.push({
+        name: process.env.ADMIN_NAME || 'Clinic Admin',
+        email: process.env.ADMIN_EMAIL.trim().toLowerCase(),
+        password: process.env.ADMIN_PASSWORD,
+        phone: process.env.ADMIN_PHONE || null,
+        role: 'admin',
+      });
+    }
+
+    for (const user of usersToSeed) {
       const existing = await User.findOne({ where: { email: user.email }, transaction });
       if (!existing) {
         const password_hash = await bcrypt.hash(user.password, 10);

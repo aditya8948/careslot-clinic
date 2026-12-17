@@ -36,9 +36,10 @@ Once running, open:
 - App: [http://localhost:3000](http://localhost:3000)
 - Swagger API Docs: [http://localhost:3000/api-docs](http://localhost:3000/api-docs)
 
-## Demo Accounts
+## Demo Account
 
-After running `npm run seed`, you can either use the quick-login buttons on `/login.html` or type these credentials:
+After running `npm run seed`, you can use the quick-login button on `/login.html` or type these patient credentials:
 
 - **Patient:** `patient@clinic.com` / `Patient@123`
-- **Admin:** `admin@clinic.com` / `Admin@123`
+
+To seed an admin account, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` (and optionally `ADMIN_NAME` / `ADMIN_PHONE`) in `.env` before running `npm run seed`.

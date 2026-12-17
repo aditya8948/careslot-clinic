@@ -92,8 +92,4 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('demo-patient-btn').addEventListener('click', () => {
     performLogin('patient@clinic.com', 'Patient@123');
   });
-
-  document.getElementById('demo-admin-btn').addEventListener('click', () => {
-    performLogin('admin@clinic.com', 'Admin@123');
-  });
 });
